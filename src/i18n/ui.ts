@@ -26,6 +26,7 @@ const ui = {
       role: "Soy Fullstack developer",
       subtitle: "Construyamos algo juntos",
       resumeCta: "Descargar CV",
+      resumeHref: "/cv/nelson-macias-cv-es.pdf",
     },
     projects: {
       title: "Proyectos",
@@ -77,6 +78,7 @@ const ui = {
       role: "I'm a Fullstack developer",
       subtitle: "Let's build something together",
       resumeCta: "Download Resume",
+      resumeHref: "/cv/nelson-macias-cv-en.pdf",
     },
     projects: {
       title: "Projects",
