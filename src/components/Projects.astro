@@ -12,14 +12,16 @@ const t = getI18n(locale);
 ---
 
 <section id="projects" class="projects">
-  <h2>{t.projects.title}</h2>
+  <div class="section-panel">
+    <h2 class="section-title">{t.projects.title}</h2>
 
-  <div class="projects-cont">
-    {
-      projects.map((project) => (
-        <Project project={project} locale={locale} demoLabel={t.projects.demo} repoLabel={t.projects.repo} />
-      ))
-    }
+    <div class="projects-cont">
+      {
+        projects.map((project) => (
+          <Project project={project} locale={locale} demoLabel={t.projects.demo} repoLabel={t.projects.repo} />
+        ))
+      }
+    </div>
   </div>
 </section>
 
@@ -28,14 +30,6 @@ const t = getI18n(locale);
 
   .projects {
     margin-bottom: 10rem;
-
-    h2 {
-      margin-bottom: 5rem;
-
-      @include m.tablet {
-        text-align: center;
-      }
-    }
   }
 
   .projects-cont {

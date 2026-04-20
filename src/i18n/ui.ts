@@ -6,15 +6,16 @@ const ui = {
     meta: {
       title: "Nelson Dev",
       description:
-        "Portafolio web de Nelson Macias, desarrollador de software con mas de dos anos de experiencia.",
+        "Portafolio web de Nelson Macias, desarrollador de software con mas de 3 anos de experiencia.",
       keywords:
         "Portafolio, Nelson Macias, Desarrollador de Software, Frontend, Backend, Full Stack, Web, JavaScript, React, NextJS, VueJS, Astro, HTML, CSS, Tailwind, Bootstrap, NodeJS, ExpressJS, NestJS, Java, Springboot, Espanol, Ingles, Mexico, English, Spanish",
       ogTitle: "Portafolio web de Nelson Macias",
       ogDescription:
-        "Portafolio web de Nelson Macias, desarrollador de software con mas de dos anos de experiencia.",
+        "Portafolio web de Nelson Macias, desarrollador de software con mas de 3 anos de experiencia.",
     },
     nav: {
       home: "Inicio",
+      about: "Sobre mi",
       projects: "Proyectos",
       skills: "Habilidades",
       contact: "Contactar",
@@ -27,6 +28,18 @@ const ui = {
       subtitle: "Construyamos algo juntos",
       resumeCta: "Descargar CV",
       resumeHref: "/cv/nelson-macias-cv-es.pdf",
+    },
+    about: {
+      eyebrow: "Sobre mi",
+      title: "Ingenieria y producto para crear interfaces de alto rendimiento",
+      description:
+        "Ingeniero en Mecatronica y Desarrollador de Software con mas de 3 anos de experiencia. Especialista en React enfocado en la creacion de interfaces web y moviles de alto rendimiento. Experto en optimizacion de arquitecturas frontend. Dominio avanzado de TypeScript, NestJS y React Native para sectores de HealthTech y Logistica.",
+      highlights: [
+        "3+ anos de experiencia",
+        "Especialista en React",
+        "TypeScript, NestJS y React Native",
+        "HealthTech y Logistica",
+      ],
     },
     projects: {
       title: "Proyectos",
@@ -58,15 +71,16 @@ const ui = {
     meta: {
       title: "Nelson Dev",
       description:
-        "Nelson Macias web portfolio, software developer with more than two years of experience.",
+        "Nelson Macias web portfolio, software developer with more than 3 years of experience.",
       keywords:
         "Portfolio, Nelson Macias, Software Developer, Frontend, Backend, Full Stack, Web, JavaScript, React, NextJS, VueJS, Astro, HTML, CSS, Tailwind, Bootstrap, NodeJS, ExpressJS, NestJS, Java, Springboot, English, Spanish, Mexico",
       ogTitle: "Nelson Macias web portfolio",
       ogDescription:
-        "Nelson Macias web portfolio, software developer with more than two years of experience.",
+        "Nelson Macias web portfolio, software developer with more than 3 years of experience.",
     },
     nav: {
       home: "Home",
+      about: "About me",
       projects: "Projects",
       skills: "Skills",
       contact: "Contact",
@@ -79,6 +93,18 @@ const ui = {
       subtitle: "Let's build something together",
       resumeCta: "Download Resume",
       resumeHref: "/cv/nelson-macias-cv-en.pdf",
+    },
+    about: {
+      eyebrow: "About me",
+      title: "Engineering mindset and product focus for high-performance interfaces",
+      description:
+        "Mechatronics Engineer and Software Developer with 3+ years of experience. React Specialist focused on building high-performance web and mobile interfaces. Expert in frontend architecture optimization. Advanced proficiency in TypeScript, NestJS, and React Native within the HealthTech and Logistics sectors.",
+      highlights: [
+        "3+ years of experience",
+        "React specialist",
+        "TypeScript, NestJS, and React Native",
+        "HealthTech and Logistics",
+      ],
     },
     projects: {
       title: "Projects",

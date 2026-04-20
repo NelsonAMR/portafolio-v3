@@ -12,19 +12,21 @@ const t = getI18n(locale);
 ---
 
 <section id="skills" class="skills">
-  <h2>{t.skills.title}</h2>
+  <div class="section-panel">
+    <h2 class="section-title">{t.skills.title}</h2>
 
-  <div class="skills-cont">
-    {
-      skills.map((skill) => (
-        <SkillCard
-          img={skill.img}
-          name={skill.name}
-          level={skill.level}
-          levelLabels={t.skills.levels}
-        />
-      ))
-    }
+    <div class="skills-cont">
+      {
+        skills.map((skill) => (
+          <SkillCard
+            img={skill.img}
+            name={skill.name}
+            level={skill.level}
+            levelLabels={t.skills.levels}
+          />
+        ))
+      }
+    </div>
   </div>
 </section>
 
@@ -33,14 +35,6 @@ const t = getI18n(locale);
 
   .skills {
     margin-bottom: 10rem;
-
-    h2 {
-      margin-bottom: 5rem;
-
-      @include m.tablet {
-        text-align: center;
-      }
-    }
   }
 
   .skills-cont {

@@ -1,0 +1,78 @@
+---
+import { getI18n, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getI18n(locale);
+---
+
+<section id="about" class="about">
+  <div class="about-card section-panel">
+    <p class="about-eyebrow">{t.about.eyebrow}</p>
+    <h2>{t.about.title}</h2>
+    <p class="about-description">{t.about.description}</p>
+
+    <div class="about-highlights">
+      {t.about.highlights.map((item) => <span>{item}</span>)}
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "../styles/variables.scss" as v;
+  @use "../styles/mixins.scss" as m;
+
+  .about {
+    margin-bottom: 10rem;
+  }
+
+  .about-card {
+    h2 {
+      line-height: 1.25;
+      margin-bottom: 1.6rem;
+
+      @include m.tablet {
+        max-width: 80rem;
+      }
+    }
+  }
+
+  .about-eyebrow {
+    display: inline-block;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: v.$secondary;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 99rem;
+    background-color: rgb(v.$secondary, 0.1);
+  }
+
+  .about-description {
+    font-size: 1.85rem;
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    max-width: 90rem;
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+
+    span {
+      font-size: 1.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.8rem;
+      border: 0.1rem solid lighten(v.$secondary, 15%);
+      color: darken(v.$secondary, 5%);
+      background-color: rgb(v.$white, 0.8);
+      font-weight: 600;
+    }
+  }
+</style>
