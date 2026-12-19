@@ -8,7 +8,7 @@ const ui = {
       description:
         "Portafolio web de Nelson Macias, desarrollador de software con mas de 3 anos de experiencia.",
       keywords:
-        "Portafolio, Nelson Macias, Desarrollador de Software, Frontend, Backend, Full Stack, Web, JavaScript, React, NextJS, VueJS, Astro, HTML, CSS, Tailwind, Bootstrap, NodeJS, ExpressJS, NestJS, Java, Springboot, Espanol, Ingles, Mexico, English, Spanish",
+        "Portafolio, Nelson Macias, Desarrollador de Software, Frontend, Backend, Full Stack, Web, JavaScript, React, NextJS, TypeScript, Astro, HTML, CSS, Tailwind, NodeJS, ExpressJS, NestJS, Java, Springboot, Espanol, Ingles, Mexico, English, Spanish",
       ogTitle: "Portafolio web de Nelson Macias",
       ogDescription:
         "Portafolio web de Nelson Macias, desarrollador de software con mas de 3 anos de experiencia.",
@@ -19,13 +19,16 @@ const ui = {
       projects: "Proyectos",
       skills: "Habilidades",
       contact: "Contactar",
-      buildTogether: "Construyamos algo juntos",
+      buildTogether: "Full Stack Software Engineer",
       connect: "Conectemos",
     },
     home: {
       greeting: "Hola, soy",
-      role: "Soy Fullstack developer",
-      subtitle: "Construyamos algo juntos",
+      name: "Nelson Macias",
+      role: "Full Stack Software Engineer | React, TypeScript & Node.js",
+      subtitle:
+        "Ingeniero en Mecatrónica con 3+ años construyendo aplicaciones web y móviles escalables para HealthTech, logística y seguridad.",
+      projectsCta: "Ver Proyectos",
       resumeCta: "Descargar CV",
       resumeHref: "/cv/nelson-macias-cv-es.pdf",
     },
@@ -48,7 +51,12 @@ const ui = {
     },
     skills: {
       title: "Tecnologias",
-      levels: ["Basico", "Intermedio", "Avanzado"],
+      categories: {
+        frontend: "Frontend & Mobile",
+        backend: "Backend & APIs",
+        data: "Bases de Datos & ORMs",
+        infra: "Infraestructura, Producto & IA",
+      },
     },
     contact: {
       title: "Contactame",
@@ -63,7 +71,7 @@ const ui = {
       errorText: "No se pudo enviar el correo",
     },
     footer: {
-      role: "Frontend Developer",
+      role: "Full Stack Software Engineer",
       quote: '"Si puedes pensarlo, puedes programarlo"',
     },
   },
@@ -73,7 +81,7 @@ const ui = {
       description:
         "Nelson Macias web portfolio, software developer with more than 3 years of experience.",
       keywords:
-        "Portfolio, Nelson Macias, Software Developer, Frontend, Backend, Full Stack, Web, JavaScript, React, NextJS, VueJS, Astro, HTML, CSS, Tailwind, Bootstrap, NodeJS, ExpressJS, NestJS, Java, Springboot, English, Spanish, Mexico",
+        "Portfolio, Nelson Macias, Software Developer, Frontend, Backend, Full Stack, Web, JavaScript, React, NextJS, TypeScript, Astro, HTML, CSS, Tailwind, NodeJS, ExpressJS, NestJS, Java, Springboot, English, Spanish, Mexico",
       ogTitle: "Nelson Macias web portfolio",
       ogDescription:
         "Nelson Macias web portfolio, software developer with more than 3 years of experience.",
@@ -84,14 +92,17 @@ const ui = {
       projects: "Projects",
       skills: "Skills",
       contact: "Contact",
-      buildTogether: "Let's build something together",
+      buildTogether: "Full Stack Software Engineer",
       connect: "Let's connect",
     },
     home: {
       greeting: "Hi, I'm",
-      role: "I'm a Fullstack developer",
-      subtitle: "Let's build something together",
-      resumeCta: "Download Resume",
+      name: "Nelson Macias",
+      role: "Full Stack Software Engineer | React, TypeScript & Node.js",
+      subtitle:
+        "Mechatronics Engineer with 3+ years building scalable web and mobile products for HealthTech, logistics, and security.",
+      projectsCta: "View Projects",
+      resumeCta: "Download CV",
       resumeHref: "/cv/nelson-macias-cv-en.pdf",
     },
     about: {
@@ -113,7 +124,12 @@ const ui = {
     },
     skills: {
       title: "Technologies",
-      levels: ["Beginner", "Intermediate", "Advanced"],
+      categories: {
+        frontend: "Frontend & Mobile",
+        backend: "Backend & APIs",
+        data: "Databases & ORMs",
+        infra: "Infrastructure, Product & AI",
+      },
     },
     contact: {
       title: "Contact me",
@@ -128,7 +144,7 @@ const ui = {
       errorText: "The email could not be sent",
     },
     footer: {
-      role: "Frontend Developer",
+      role: "Full Stack Software Engineer",
       quote: '"If you can think it, you can code it"',
     },
   },

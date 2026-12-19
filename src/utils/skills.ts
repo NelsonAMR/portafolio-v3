@@ -1,117 +1,64 @@
-export interface Skill {
-  id: number;
-  img: string;
-  name: string;
-  level: number;
+import type { Locale } from "../i18n/ui";
+
+export type LocalizedText = string | Record<Locale, string>;
+
+export interface SkillCategory {
+  id: string;
+  items: LocalizedText[];
 }
 
-export const skills: Skill[] = [
+export const skillCategories: SkillCategory[] = [
   {
-    id: 1,
-    img: "vscode-icons:file-type-html",
-    name: "HTML",
-    level: 2,
+    id: "frontend",
+    items: [
+      "React",
+      "React Native",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Zustand",
+      "React Context",
+      "Next.js",
+      "Astro",
+      "Tailwind CSS",
+      "SASS",
+    ],
   },
   {
-    id: 2,
-    img: "vscode-icons:file-type-css",
-    name: "CSS",
-    level: 2,
+    id: "backend",
+    items: [
+      "Node.js",
+      "NestJS",
+      "Fastify",
+      "Express",
+      "tRPC",
+      "Zod",
+      "REST APIs",
+      "Webhooks",
+    ],
   },
   {
-    id: 3,
-    img: "logos:javascript",
-    name: "JavaScript",
-    level: 2,
+    id: "data",
+    items: [
+      "PostgreSQL",
+      "Prisma ORM",
+      "TypeORM",
+      "MongoDB",
+      "Mongoose",
+      "MySQL",
+      "SQLite",
+    ],
   },
   {
-    id: 4,
-    img: "logos:typescript-icon",
-    name: "TypeScript",
-    level: 1,
-  },
-  {
-    id: 5,
-    img: "logos:react",
-    name: "React",
-    level: 1,
-  },
-  {
-    id: 6,
-    img: "logos:nextjs-icon",
-    name: "NextJS",
-    level: 0,
-  },
-  {
-    id: 7,
-    img: "logos:vue",
-    name: "VueJS",
-    level: 0,
-  },
-  {
-    id: 8,
-    img: "vscode-icons:file-type-astro",
-    name: "Astro",
-    level: 1,
-  },
-  {
-    id: 9,
-    img: "logos:redux",
-    name: "Redux",
-    level: 2,
-  },
-  {
-    id: 10,
-    img: "logos:tailwindcss-icon",
-    name: "Tailwind",
-    level: 1,
-  },
-  {
-    id: 11,
-    img: "logos:bootstrap",
-    name: "Bootstrap",
-    level: 0,
-  },
-  {
-    id: 12,
-    img: "logos:sass",
-    name: "SASS",
-    level: 2,
-  },
-  {
-    id: 13,
-    img: "logos:nodejs-icon",
-    name: "NodeJS",
-    level: 1,
-  },
-  {
-    id: 14,
-    img: "simple-icons:express",
-    name: "Express",
-    level: 1,
-  },
-  {
-    id: 15,
-    img: "logos:mysql-icon",
-    name: "MySQL",
-    level: 0,
-  },
-  {
-    id: 16,
-    img: "logos:postgresql",
-    name: "PostgreSQL",
-    level: 0,
-  },
-  {
-    id: 17,
-    img: "simple-icons:mongodb",
-    name: "MongoDB",
-    level: 1,
-  },
-  {
-    id: 18,
-    img: "logos:git-icon",
-    name: "Git",
-    level: 1,
+    id: "infra",
+    items: [
+      "Docker",
+      "Git",
+      "Linux",
+      "Postman",
+      "Stripe Payments",
+      { es: "Geolocalización en tiempo real", en: "Real-time geolocation" },
+      "LLM APIs (OpenAI, Claude, Gemini)",
+      "n8n + MCP",
+    ],
   },
 ];

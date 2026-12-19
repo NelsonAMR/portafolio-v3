@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon";
 import { getI18n, type Locale } from "../i18n/ui";
+import { socialLinks } from "../utils/links";
 
 interface Props {
   locale: Locale;
@@ -56,20 +57,18 @@ const switchLabel = locale === "es" ? "EN" : "ES";
         <div class="nav-footer">
           <h3>{t.nav.connect}</h3>
           <div class="icons">
-            <a
-              href="https://www.linkedin.com/in/nelson-macias/"
-              target="_blank"
-            >
-              <Icon name="ri:linkedin-fill" class="icon" />
-            </a>
-            <a href="https://github.com/NelsonAMR" target="_blank">
+            <a href={socialLinks.github} target="_blank" aria-label="GitHub">
               <Icon name="bi:github" class="icon" />
             </a>
             <a
-              href="https://api.whatsapp.com/send/?phone=528787706751"
+              href={socialLinks.linkedin}
               target="_blank"
+              aria-label="LinkedIn"
             >
-              <Icon name="bi:whatsapp" class="icon" />
+              <Icon name="ri:linkedin-fill" class="icon" />
+            </a>
+            <a href={socialLinks.email} aria-label="Email">
+              <Icon name="ic:round-email" class="icon" />
             </a>
           </div>
         </div>

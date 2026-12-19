@@ -1,6 +1,5 @@
 ---
-import { SkillCard } from "./";
-import { skills } from "../utils/skills";
+import { skillCategories } from "../utils/skills";
 import { getI18n, type Locale } from "../i18n/ui";
 
 interface Props {
@@ -9,6 +8,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getI18n(locale);
+const categoryTitles: Record<string, string> = t.skills.categories;
 ---
 
 <section id="skills" class="skills">
@@ -17,13 +17,15 @@ const t = getI18n(locale);
 
     <div class="skills-cont">
       {
-        skills.map((skill) => (
-          <SkillCard
-            img={skill.img}
-            name={skill.name}
-            level={skill.level}
-            levelLabels={t.skills.levels}
-          />
+        skillCategories.map((category) => (
+          <div class="skill-category">
+            <h3>{categoryTitles[category.id]}</h3>
+            <ul>
+              {category.items.map((item) => (
+                <li>{typeof item === "string" ? item : item[locale]}</li>
+              ))}
+            </ul>
+          </div>
         ))
       }
     </div>
@@ -31,6 +33,7 @@ const t = getI18n(locale);
 </section>
 
 <style lang="scss">
+  @use "../styles/variables.scss" as v;
   @use "../styles/mixins" as m;
 
   .skills {
@@ -38,26 +41,37 @@ const t = getI18n(locale);
   }
 
   .skills-cont {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
     gap: 2rem;
-    // animation-name: come;
-    // animation-duration: 2s;
 
     @include m.tablet {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: space-around;
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @keyframes come {
-    from {
-      opacity: 0;
+  .skill-category {
+    border: 0.1rem solid v.$secondary;
+    border-radius: 1rem;
+    padding: 2rem;
+    background-color: v.$white;
+
+    h3 {
+      margin-bottom: 1.5rem;
     }
-    to {
-      opacity: 1;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      border: 0.1rem solid v.$secondary;
+      border-radius: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 1.6rem;
     }
   }
 </style>
