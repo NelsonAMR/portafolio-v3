@@ -1,5 +1,6 @@
 ---
 import { getI18n, type Locale } from "../i18n/ui";
+import { socialLinks } from "../utils/links";
 
 interface Props {
   locale: Locale;
@@ -7,46 +8,60 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getI18n(locale);
+const email = socialLinks.email.replace("mailto:", "");
 ---
 
 <section class="form-cont" id="contact">
   <div class="section-panel">
     <h2 class="section-title">{t.contact.title}</h2>
 
-    <form
-      class="form"
-      id="contact-form"
-      data-success-title={t.contact.successTitle}
-      data-error-title={t.contact.errorTitle}
-      data-error-text={t.contact.errorText}
-    >
-      <div class="form-camp">
-        <label for="camp-name">{t.contact.name}</label>
-        <input type="text" required id="camp-name" name="name" />
-      </div>
+    <div class="contact-grid">
+      <form
+        class="form"
+        id="contact-form"
+        data-success-title={t.contact.successTitle}
+        data-error-title={t.contact.errorTitle}
+        data-error-text={t.contact.errorText}
+      >
+        <div class="form-camp">
+          <label for="camp-name">{t.contact.name}</label>
+          <input type="text" required id="camp-name" name="name" />
+        </div>
 
-      <div class="form-camp">
-        <label for="camp-phone">{t.contact.phone}</label>
-        <input type="tel" id="camp-phone" name="phone" />
-      </div>
+        <div class="form-camp">
+          <label for="camp-email">{t.contact.email}</label>
+          <input type="email" required id="camp-email" name="email" />
+        </div>
 
-      <div class="form-camp">
-        <label for="camp-email">{t.contact.email}</label>
-        <input type="email" required id="camp-email" name="email" />
-      </div>
+        <div class="form-camp">
+          <label for="camp-subject">{t.contact.subject}</label>
+          <input type="text" required id="camp-subject" name="subject" />
+        </div>
 
-      <div class="form-camp">
-        <label for="camp-subject">{t.contact.subject}</label>
-        <input type="text" required id="camp-subject" name="subject" />
-      </div>
+        <div class="form-camp">
+          <label for="camp-message">{t.contact.message}</label>
+          <textarea id="camp-message" required name="message"></textarea>
+        </div>
 
-      <div class="form-camp">
-        <label for="camp-message">{t.contact.message}</label>
-        <textarea id="camp-message" required name="message"></textarea>
-      </div>
+        <button class="button">{t.contact.send}</button>
+      </form>
 
-      <button class="button">{t.contact.send}</button>
-    </form>
+      <div class="contact-info">
+        <p>{t.contact.directEmail}</p>
+        <a href={socialLinks.email}>{email}</a>
+        <button
+          type="button"
+          id="copy-email"
+          class="button"
+          aria-live="polite"
+          data-email={email}
+          data-copy-label={t.contact.copyEmail}
+          data-copied-label={t.contact.copied}
+        >
+          {t.contact.copyEmail}
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -56,6 +71,17 @@ const t = getI18n(locale);
 
   .form-cont {
     margin-bottom: 10rem;
+  }
+
+  .contact-grid {
+    @include m.laptop {
+      display: grid;
+      grid-template-columns: minmax(0, 50rem) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+      max-width: 90rem;
+      margin: 0 auto;
+    }
   }
 
   .form {
@@ -125,6 +151,55 @@ const t = getI18n(locale);
       }
     }
   }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    max-width: 50rem;
+    margin: 4rem auto 0;
+    padding: 2.4rem 2rem;
+    text-align: center;
+    background-color: v.$white;
+    border: 0.1rem solid v.$gray-l;
+    border-radius: 1.2rem;
+
+    @include m.laptop {
+      align-items: flex-start;
+      margin-top: 0;
+      padding: 3rem 2rem;
+      text-align: left;
+    }
+
+    p {
+      font-size: 1.8rem;
+    }
+
+    a {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: v.$secondary;
+      word-break: break-all;
+
+      @include m.tablet {
+        font-size: 1.8rem;
+      }
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    button {
+      width: 100%;
+      font-size: 1.8rem;
+
+      &.copied {
+        background-color: darken(v.$secondary, 10%);
+      }
+    }
+  }
 </style>
 
 <script>
@@ -140,7 +215,14 @@ const t = getI18n(locale);
   const errorTitle = form?.dataset.errorTitle ?? "Oops...";
   const errorText = form?.dataset.errorText ?? "The email could not be sent";
 
+  const copyButton = document.querySelector<HTMLButtonElement>("#copy-email");
+  const emailAddress = copyButton?.dataset.email ?? "";
+  const copyLabel = copyButton?.dataset.copyLabel ?? "Copy email";
+  const copiedLabel = copyButton?.dataset.copiedLabel ?? "Copied!";
+  let copyTimer: number | undefined;
+
   form?.addEventListener("submit", sendEmail);
+  copyButton?.addEventListener("click", copyEmail);
 
   async function sendEmail(event: SubmitEvent) {
     event.preventDefault();
@@ -165,6 +247,25 @@ const t = getI18n(locale);
         timer: 2000,
         showConfirmButton: false,
       });
+    }
+  }
+
+  async function copyEmail() {
+    if (!copyButton) return;
+
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+
+      copyButton.textContent = copiedLabel;
+      copyButton.classList.add("copied");
+
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyButton.textContent = copyLabel;
+        copyButton.classList.remove("copied");
+      }, 2000);
+    } catch (error) {
+      console.log(error);
     }
   }
 

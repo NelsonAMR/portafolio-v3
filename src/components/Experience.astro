@@ -1,0 +1,162 @@
+---
+import { experienceJobs } from "../utils/experience";
+import { getI18n, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getI18n(locale);
+---
+
+<section id="experience" class="experience">
+  <div class="section-panel">
+    <h2 class="section-title">{t.experience.title}</h2>
+
+    <ol class="experience-timeline">
+      {
+        experienceJobs.map((job) => (
+          <li class="experience-item">
+            <span class="experience-marker" aria-hidden="true" />
+
+            <article class="experience-card">
+              <h3 class="experience-role">{job.role}</h3>
+              <p class="experience-company">{job.company}</p>
+              <p class="experience-meta">
+                {[job.period[locale], job.mode?.[locale]]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+
+              <ul class="experience-highlights">
+                {job.highlights[locale].map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "../styles/variables.scss" as v;
+  @use "../styles/mixins.scss" as m;
+
+  .experience {
+    margin-bottom: 10rem;
+  }
+
+  .experience-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .experience-item {
+    position: relative;
+    padding-left: 3.6rem;
+
+    // Línea vertical que conecta cada marcador con el siguiente
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 1.5rem;
+      bottom: -4.5rem; // 3rem de gap + centro del marcador siguiente (0.3 + 1.2)
+      left: 1.05rem;
+      width: 0.3rem;
+      border-radius: 1rem;
+      background-color: lighten(v.$secondary, 35%);
+    }
+  }
+
+  .experience-marker {
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background-color: v.$white;
+    border: 0.3rem solid v.$secondary;
+
+    // Punto interior del marcador
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background-color: v.$secondary;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .experience-card {
+    background-color: v.$white;
+    border: 0.1rem solid v.$secondary;
+    border-radius: 1rem;
+    padding: 2rem 1.8rem;
+
+    @include m.tablet {
+      padding: 2.4rem 2.8rem;
+    }
+  }
+
+  .experience-role {
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .experience-company {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: v.$secondary;
+    margin-bottom: 1rem;
+  }
+
+  .experience-meta {
+    display: inline-block;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: v.$secondary;
+    padding: 0.3rem 1rem;
+    border-radius: 99rem;
+    background-color: rgb(v.$secondary, 0.1);
+    margin-bottom: 1.8rem;
+  }
+
+  .experience-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+
+    li {
+      position: relative;
+      padding-left: 1.8rem;
+      font-size: 1.6rem;
+      line-height: 1.6;
+
+      // Viñeta circular alineada con el color de la línea de tiempo
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.9rem;
+        left: 0.2rem;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background-color: lighten(v.$secondary, 15%);
+      }
+    }
+  }
+</style>

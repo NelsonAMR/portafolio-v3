@@ -11,11 +11,12 @@ const ui = {
         "Portafolio, Nelson Macias, Desarrollador de Software, Frontend, Backend, Full Stack, Web, JavaScript, React, NextJS, TypeScript, Astro, HTML, CSS, Tailwind, NodeJS, ExpressJS, NestJS, Java, Springboot, Espanol, Ingles, Mexico, English, Spanish",
       ogTitle: "Portafolio web de Nelson Macias",
       ogDescription:
-        "Portafolio web de Nelson Macias, desarrollador de software con mas de 3 anos de experiencia.",
+        "Portafolio web de Nelson Macias, desarrollador de software con mas de 3 años de experiencia.",
     },
     nav: {
       home: "Inicio",
       about: "Sobre mi",
+      experience: "Experiencia",
       projects: "Proyectos",
       skills: "Habilidades",
       contact: "Contactar",
@@ -33,16 +34,20 @@ const ui = {
       resumeHref: "/cv/nelson-macias-cv-es.pdf",
     },
     about: {
-      eyebrow: "Sobre mi",
-      title: "Ingenieria y producto para crear interfaces de alto rendimiento",
-      description:
-        "Ingeniero en Mecatronica y Desarrollador de Software con mas de 3 anos de experiencia. Especialista en React enfocado en la creacion de interfaces web y moviles de alto rendimiento. Experto en optimizacion de arquitecturas frontend. Dominio avanzado de TypeScript, NestJS y React Native para sectores de HealthTech y Logistica.",
-      highlights: [
-        "3+ anos de experiencia",
-        "Especialista en React",
-        "TypeScript, NestJS y React Native",
-        "HealthTech y Logistica",
+      title: "Sobre mí",
+      paragraphs: [
+        "Soy Ingeniero en Mecatrónica egresado de la UANL y Desarrollador de Software Fullstack con más de 3 años de experiencia diseñando productos web y móviles en producción. Mi enfoque combina rigor ingenieril (control de sistemas y automatización) con arquitectura de software moderna en React, TypeScript y Node.js.",
+        "Me especializo en construir interfaces de alto rendimiento, APIs escalables y sistemas type-safe para sectores de HealthTech, logística y seguridad. Inglés intermedio-avanzado (B2) para trabajo remoto en equipos bilingües.",
       ],
+      highlights: [
+        "3+ años en producción",
+        "Ing. en Mecatrónica (UANL)",
+        "Inglés B2",
+        "Remoto / Híbrido (MX & US)",
+      ],
+    },
+    experience: {
+      title: "Experiencia Laboral",
     },
     projects: {
       title: "Proyectos",
@@ -61,11 +66,13 @@ const ui = {
     contact: {
       title: "Contactame",
       name: "Nombre",
-      phone: "Telefono (Opcional)",
       email: "Email",
       subject: "Asunto",
       message: "Mensaje",
       send: "Enviar",
+      directEmail: "O escríbeme directamente a:",
+      copyEmail: "Copiar email",
+      copied: "¡Copiado!",
       successTitle: "Correo enviado!",
       errorTitle: "Upss...",
       errorText: "No se pudo enviar el correo",
@@ -89,6 +96,7 @@ const ui = {
     nav: {
       home: "Home",
       about: "About me",
+      experience: "Experience",
       projects: "Projects",
       skills: "Skills",
       contact: "Contact",
@@ -106,16 +114,20 @@ const ui = {
       resumeHref: "/cv/nelson-macias-cv-en.pdf",
     },
     about: {
-      eyebrow: "About me",
-      title: "Engineering mindset and product focus for high-performance interfaces",
-      description:
-        "Mechatronics Engineer and Software Developer with 3+ years of experience. React Specialist focused on building high-performance web and mobile interfaces. Expert in frontend architecture optimization. Advanced proficiency in TypeScript, NestJS, and React Native within the HealthTech and Logistics sectors.",
-      highlights: [
-        "3+ years of experience",
-        "React specialist",
-        "TypeScript, NestJS, and React Native",
-        "HealthTech and Logistics",
+      title: "About Me",
+      paragraphs: [
+        "I'm a Mechatronics Engineer graduated from UANL and a Full Stack Software Engineer with 3+ years of experience building production web and mobile products. My approach combines engineering rigor (control systems and automation) with modern software architecture in React, TypeScript, and Node.js.",
+        "I specialize in high-performance interfaces, scalable APIs, and type-safe systems for HealthTech, logistics, and security. Upper-intermediate English (B2) for remote work in bilingual teams.",
       ],
+      highlights: [
+        "3+ years in production",
+        "Mechatronics Eng. (UANL)",
+        "English B2",
+        "Remote / Hybrid (MX & US)",
+      ],
+    },
+    experience: {
+      title: "Work Experience",
     },
     projects: {
       title: "Projects",
@@ -134,11 +146,13 @@ const ui = {
     contact: {
       title: "Contact me",
       name: "Name",
-      phone: "Phone (Optional)",
       email: "Email",
       subject: "Subject",
       message: "Message",
       send: "Send",
+      directEmail: "Or email me directly at:",
+      copyEmail: "Copy email",
+      copied: "Copied!",
       successTitle: "Email sent!",
       errorTitle: "Oops...",
       errorText: "The email could not be sent",
@@ -158,3 +172,4 @@ export function getLocaleFromPath(pathname: string): Locale {
 export function getI18n(locale: Locale) {
   return ui[locale];
 }
+

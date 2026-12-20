@@ -11,9 +11,10 @@ const t = getI18n(locale);
 
 <section id="about" class="about">
   <div class="about-card section-panel">
-    <p class="about-eyebrow">{t.about.eyebrow}</p>
     <h2>{t.about.title}</h2>
-    <p class="about-description">{t.about.description}</p>
+    {t.about.paragraphs.map((paragraph) => (
+      <p class="about-description">{paragraph}</p>
+    ))}
 
     <div class="about-highlights">
       {t.about.highlights.map((item) => <span>{item}</span>)}
@@ -38,19 +39,6 @@ const t = getI18n(locale);
         max-width: 80rem;
       }
     }
-  }
-
-  .about-eyebrow {
-    display: inline-block;
-    font-size: 1.4rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: v.$secondary;
-    margin-bottom: 1rem;
-    padding: 0.3rem 0.8rem;
-    border-radius: 99rem;
-    background-color: rgb(v.$secondary, 0.1);
   }
 
   .about-description {

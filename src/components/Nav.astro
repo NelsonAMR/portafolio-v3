@@ -17,6 +17,7 @@ const switchLabel = locale === "es" ? "EN" : "ES";
   <nav>
     <a href="#home">{t.nav.home}</a>
     <a href="#about">{t.nav.about}</a>
+    <a href="#experience">{t.nav.experience}</a>
     <a href="#projects">{t.nav.projects}</a>
     <a href="#skills">{t.nav.skills}</a>
     <a href="#contact">{t.nav.contact}</a>
@@ -44,6 +45,7 @@ const switchLabel = locale === "es" ? "EN" : "ES";
         <nav>
           <a href="#home">{t.nav.home}</a>
           <a href="#about">{t.nav.about}</a>
+          <a href="#experience">{t.nav.experience}</a>
           <a href="#projects">{t.nav.projects}</a>
           <a href="#skills">{t.nav.skills}</a>
           <a href="#contact">{t.nav.contact}</a>
@@ -90,8 +92,8 @@ const switchLabel = locale === "es" ? "EN" : "ES";
 
       @include m.tablet {
         display: flex;
-        gap: 2rem;
-        font-size: 1.8rem;
+        gap: 1.2rem;
+        font-size: 1.6rem;
 
         a {
           transition: 100ms ease-out;
@@ -99,6 +101,11 @@ const switchLabel = locale === "es" ? "EN" : "ES";
           &:hover {
             color: darken(v.$purple, 10%);
           }
+        }
+
+        @include m.laptop {
+          gap: 2rem;
+          font-size: 1.8rem;
         }
       }
 
