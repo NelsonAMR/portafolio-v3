@@ -27,7 +27,7 @@ export const experienceJobs: ExperienceJob[] = [
         "Diseñé la arquitectura frontend y backend de una plataforma de telemedicina (React, NestJS, TypeORM, PostgreSQL), preparando la capa de datos para escalabilidad e integración de IA.",
         "Refactoricé la lógica de React Hooks, eliminando peticiones redundantes y reduciendo el data fetching en un 50%, lo que disminuyó carga de servidor y tiempos de respuesta.",
         "Arquitecturé una aplicación de movilidad y transporte en tiempo real (React Native, Fastify) con geolocalización de alta precisión y flujos de pago con Stripe.",
-        "Desarrollé APIs con Node.js (Express, NestJS, Fastify) y resolvé incidencias a lo largo de todo el stack (cliente, servicios y base de datos).",
+        "Desarrollé APIs con Node.js (Express, NestJS, Fastify) y resolví incidencias a lo largo de todo el stack (cliente, servicios y base de datos).",
       ],
       en: [
         "Designed frontend and backend architecture for a telemedicine platform (React, NestJS, TypeORM, PostgreSQL), preparing the data layer for scalability and AI integration.",

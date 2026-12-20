@@ -1,111 +1,121 @@
 import type { Locale } from "../i18n/ui";
 
 export interface Project {
-  id: number;
-  demo: string;
-  repo: string;
+  id: string;
+  order: number;
+  title: string;
+  liveUrl: string;
+  repoUrl?: string;
   image: string;
-  name: Record<Locale, string>;
+  imageWebp: string;
+  featured?: boolean;
+  category: Record<Locale, string>;
   description: Record<Locale, string>;
-  technologies: string[];
+  stack: string[];
 }
 
 export const projects: Project[] = [
   {
-    id: 1,
-    demo: "https://six-circles.netlify.app/",
-    repo: "https://github.com/orgs/six-circles/repositories",
-    image: "/assets/projects_min/sixcircles.webp",
-    name: {
-      es: "Carrito Site",
-      en: "Cart Site",
+    id: "wolfgang-hub",
+    order: 1,
+    title: "TheAgency — Wolfgang Hub",
+    liveUrl: "https://wolfgang-hub.com/",
+    image: "/assets/projects-hd/agency.png",
+    imageWebp: "/assets/projects-min/agency.webp",
+    featured: true,
+    category: {
+      es: "SaaS Multi-tenant · Gestión de Proyectos",
+      en: "Multi-tenant SaaS · Project Management",
     },
     description: {
-      es: "Ecommerce fullstack desarrollado en equipo siguiendo metodologias agiles.",
-      en: "Fullstack ecommerce built in a team, following agile methodologies.",
+      es: "Plataforma multi-tenant para gestionar proyectos de desarrollo a medida bajo suscripción. Incluye onboarding con SLA de análisis de 72 h, aprobación de planes técnicos, tablero Kanban secuencial, suscripciones por proyecto con Stripe (Checkout, Portal y webhooks), autenticación con OTP/magic links, i18n (ES/EN para US/MX/ES) e integración MCP con API REST (/api/v1/*) y servidor stdio para Cursor.",
+      en: "Multi-tenant platform for managing custom software projects on a subscription model. Features a 72h analysis SLA onboarding wizard, technical plan approvals, sequential Kanban delivery, per-project Stripe billing (Checkout, Customer Portal, webhooks), OTP/magic-link auth, i18n (ES/EN for US/MX/ES), and MCP integration with a REST API (/api/v1/*) and stdio server for Cursor.",
     },
-    technologies: [
-      "React",
-      "Redux",
-      "SASS",
+    stack: [
+      "Next.js 15",
+      "Bun",
       "TypeScript",
-      "Express",
       "MongoDB",
+      "Mongoose",
+      "Auth.js v5",
+      "Stripe",
+      "Resend",
+      "MCP",
     ],
   },
   {
-    id: 2,
-    demo: "https://viewcode.netlify.app/",
-    repo: "https://github.com/NelsonAMR/viewcode",
-    image: "/assets/projects_min/viewcode.webp",
-    name: {
-      es: "View Code",
-      en: "View Code",
+    id: "adridi-security",
+    order: 2,
+    title: "Adridi Security Solutions",
+    liveUrl: "https://www.adridi.com/",
+    image: "/assets/projects-hd/adridi.png",
+    imageWebp: "/assets/projects-min/adridi.webp",
+    category: {
+      es: "Lead Architect · Plataforma de Seguridad & Edge",
+      en: "Lead Architect · Security & Edge Platform",
     },
     description: {
-      es: "Pequeno pero eficaz editor online en tiempo real.",
-      en: "Small but effective real-time online editor.",
+      es: "Plataforma B2B y residencial de control de acceso (LPR, biometría y pases QR) estructurada en un monorepo con pnpm workspaces y Turborepo. Arquitectura type-safe de extremo a extremo con Express/NestJS, tRPC, Zod, Prisma ORM y PostgreSQL, con frontend modular en React/Zustand y nodos edge en Ubuntu Server.",
+      en: "B2B and residential access-control platform (LPR, biometrics, and QR passes) structured in a pnpm workspaces and Turborepo monorepo. End-to-end type-safe architecture with Express/NestJS, tRPC, Zod, Prisma ORM, and PostgreSQL, featuring a modular React/Zustand codebase and Ubuntu Server edge nodes.",
     },
-    technologies: ["TypeScript", "CSS", "HTML"],
+    stack: [
+      "Turborepo",
+      "pnpm",
+      "Astro",
+      "React",
+      "React Native",
+      "Zustand",
+      "NestJS",
+      "Express",
+      "tRPC",
+      "Zod",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Docker",
+    ],
   },
   {
-    id: 3,
-    demo: "https://my-ewallet.netlify.app/",
-    repo: "https://github.com/NelsonAMR/Nucleus",
-    image: "/assets/projects_min/nucleus.webp",
-    name: {
-      es: "Nucleus E-Wallet",
-      en: "Nucleus E-Wallet",
+    id: "telemedicina",
+    order: 3,
+    title: "Telemedicina Platform",
+    liveUrl: "https://telemedicina-front-jade.vercel.app/",
+    image: "/assets/projects-hd/wolfiecare.png",
+    imageWebp: "/assets/projects-min/wolfiecare.webp",
+    category: {
+      es: "Fullstack · HealthTech",
+      en: "Fullstack · HealthTech",
     },
     description: {
-      es: "Landing page desarrollada con fines didacticos, haciendo uso de JavaScript y SASS.",
-      en: "Landing page developed for educational purposes using JavaScript and SASS.",
+      es: "Aplicación fullstack de telemedicina enfocada en gestión médica y atención remota. Arquitectura modular con validación estricta de datos (Zod), manejo de estado ligero (Zustand) y backend estructurado en NestJS con persistencia en MongoDB y Mongoose.",
+      en: "Fullstack telemedicine application built for medical workflows and remote care. Features a modular architecture with strict schema validation (Zod), lightweight state management (Zustand), and a structured NestJS backend backed by MongoDB and Mongoose.",
     },
-    technologies: ["HTML", "SASS"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zustand",
+      "Zod",
+      "NestJS",
+      "MongoDB",
+      "Mongoose",
+    ],
   },
   {
-    id: 4,
-    demo: "https://react-theater.netlify.app/",
-    repo: "https://github.com/NelsonAMR/react-movies",
-    image: "/assets/projects_min/movies.webp",
-    name: {
-      es: "React Theater",
-      en: "React Theater",
+    id: "sfi-digital",
+    order: 4,
+    title: "SFI Digital",
+    liveUrl: "https://www.sfi.digital/",
+    image: "/assets/projects-hd/sfi.png",
+    imageWebp: "/assets/projects-min/sfi.webp",
+    category: {
+      es: "Frontend · Alto Rendimiento",
+      en: "Frontend · High Performance",
     },
     description: {
-      es: "SPA con distintas vistas, desarrollada con react-router.",
-      en: "SPA with multiple views, built with react-router.",
+      es: "Sitio web corporativo desarrollado con Astro y componentes interactivos en React, priorizando rendimiento de carga, SEO técnico, diseño responsivo y mantenibilidad con TypeScript y Tailwind CSS.",
+      en: "Corporate website built with Astro and interactive React islands, engineered for fast load performance, technical SEO, responsive UI, and maintainability using TypeScript and Tailwind CSS.",
     },
-    technologies: ["CSS", "React"],
-  },
-  {
-    id: 5,
-    demo: "https://qrgenerationx.netlify.app/",
-    repo: "https://github.com/NelsonAMR/QR-Generator",
-    image: "/assets/projects_min/qr-generator.webp",
-    name: {
-      es: "QR Generator",
-      en: "QR Generator",
-    },
-    description: {
-      es: "Generador de QR, desarrollado con TypeScript y tecnologias vanilla de ultima generacion.",
-      en: "QR generator built with TypeScript and modern vanilla web technologies.",
-    },
-    technologies: ["HTML", "CSS", "TypeScript"],
-  },
-  {
-    id: 6,
-    demo: "https://memo-rama.netlify.app/",
-    repo: "https://github.com/NelsonAMR/Memorama",
-    image: "/assets/projects_min/memorama.webp",
-    name: {
-      es: "Memorama",
-      en: "Memory Game",
-    },
-    description: {
-      es: "Version web desarrollada en JavaScript del famoso juego del memorama.",
-      en: "Web version of the classic memory matching game developed in JavaScript.",
-    },
-    technologies: ["HTML", "CSS", "JavaScript"],
+    stack: ["Astro", "React", "TypeScript", "Tailwind CSS"],
   },
 ];
+

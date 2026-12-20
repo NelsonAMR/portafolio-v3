@@ -51,7 +51,7 @@ const ui = {
     },
     projects: {
       title: "Proyectos",
-      demo: "Demo",
+      demo: "Ver Demo",
       repo: "Repositorio",
     },
     skills: {
@@ -131,7 +131,7 @@ const ui = {
     },
     projects: {
       title: "Projects",
-      demo: "Demo",
+      demo: "Live Demo",
       repo: "Repository",
     },
     skills: {

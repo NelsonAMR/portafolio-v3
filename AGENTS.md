@@ -37,7 +37,7 @@ No existen scripts de lint, format ni test. No los inventes ni añadas herramien
 - Si cambias una sección en `pages/index.astro`, replica el cambio en `pages/en/index.astro`.
 - El SEO sale de `t.meta` en `ui.ts`. Mantén title, description, keywords y og.
 - Variables de entorno: `PUBLIC_EMAIL_KEY`, `PUBLIC_EMAIL_SERVICE`, `PUBLIC_EMAIL_TEMPLATE` (ver `.env.example`). Nunca commitees `.env` ni valores reales.
-- Imágenes de proyectos: prefiere `.webp` y respeta las carpetas `projects`, `projects-hd` y `projects_min`.
+- Imágenes de proyectos: prefiere `.webp` y respeta las carpetas `projects`, `projects-hd` y `projects-min`.
 
 ## Delegación de agentes
 
